@@ -1,0 +1,86 @@
+.bqk-vietqr-card {
+	text-align: center;
+	margin: 30px auto;
+	max-width: 480px;
+	background: #1a1c29;
+	padding: 25px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.bqk-vietqr-title {
+	color: #23cde0;
+	margin-top: 0;
+}
+
+.bqk-vietqr-subtitle {
+	color: #cbd5e1;
+	font-size: 14px;
+	margin-bottom: 15px;
+}
+
+.bqk-vietqr-image {
+	max-width: 320px;
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+	display: block;
+	margin: 0 auto;
+}
+
+.bqk-vietqr-meta {
+	margin-top: 16px;
+	background: #242738;
+	padding: 14px 16px;
+	border-radius: 8px;
+	text-align: left;
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.bqk-vietqr-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	color: #ffffff;
+	margin-bottom: 6px;
+}
+
+.bqk-vietqr-amount {
+	color: #23cde0;
+	font-size: 17px;
+	margin-right: auto;
+}
+
+.bqk-vietqr-note {
+	color: #ffb703;
+	letter-spacing: 1px;
+	margin-right: auto;
+}
+
+.bqk-copy-btn {
+	background: rgba(35, 205, 224, 0.15);
+	color: #23cde0;
+	border: 1px solid rgba(35, 205, 224, 0.45);
+	border-radius: 6px;
+	padding: 3px 10px;
+	font-size: 12px;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bqk-copy-btn:hover {
+	background: #23cde0;
+	color: #0f172a;
+}
+
+.bqk-vietqr-account {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px dashed rgba(255, 255, 255, 0.15);
+	color: #94a3b8;
+	font-size: 13px;
+}

@@ -1,0 +1,27 @@
+# Allow-list approach: ignore WordPress core, third-party plugins/themes, uploads, and local secrets
+/*
+!/.gitignore
+!/README.md
+!/.htaccess
+!/wp-config-sample.php
+!/database/
+!/tests/
+!/wp-content/
+
+# WordPress wp-content: track only custom plugin and child theme
+/wp-content/*
+!/wp-content/plugins/
+!/wp-content/themes/
+
+/wp-content/plugins/*
+!/wp-content/plugins/bqk-ecommerce-suite/
+
+/wp-content/themes/*
+!/wp-content/themes/neom-dark/
+
+# OS, Editor & Logs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,786 @@
+/*
+Theme Name: Neom Dark
+Theme URI: https://awplife.com/wordpress-free-theme/neom-dark/
+Template: neom-blog
+Author: awplife
+Author URI: https://www.awplife.com/
+Description: A powerful next generation theme for upcoming generations and traditional UI that focuses on the color combinations of solid and gradient colors, along with cool animations and attractive features. Lightning Fast Speed &amp; Responsive Theme. Neom is a responsive and fully customizable theme to create any kind of websites. The advanced admin panel will enable you to customize it without any technical knowledge. it will enable you to create almost any type of website such a blog, portfolio, news, newspaper, mega magazine, dark business , architecture, interior design, decoration, furniture, home decor, construction, corporate, agency, business promotion, industries, Beauty &amp; spa salons, photography, gym, fitness, health, medical, startups, business agencies, law firms, travel, education, university portal, restaurant, meta shop, quick magazines, finance, accounting, consulting, travel agency website. Theme is fully compatible with popular WordPress plugins like Elementor Page Builder, Slider, Carousal, Beaver Builder, Brizy, Visual Composer, Divi, SiteOrigin, Gutenberg, Block-Enabled, WooCommerce, WPML, Yoast SEO, Shortcode, Jetpack, Contact Form 7, Mailchimp for WordPress, bbPress, Demo Importer, WPForms and many more. If you are looking for a dark and easy to use theme, don´t go astray. You just found it! View the demo of Neom Premium https://awplife.com/demo/neom-premium/
+Tags: one-column,two-columns,right-sidebar,flexible-header,custom-background,custom-colors,custom-header,custom-menu,custom-logo,featured-image-header,featured-images,footer-widgets,full-width-template,sticky-post,theme-options,threaded-comments,translation-ready,blog,news,education,editor-style,grid-layout
+Version: 0.0.2
+Tested up to: 6.9
+Requires PHP: 5.6
+License: GPLv3 or later
+License URI:  https://www.gnu.org/licenses/gpl-3.0.html
+Text Domain: neom-dark
+*/
+
+.post-content span.tag-links {
+    background: var(--sp-gradient2);
+    padding: 0px 0px;
+    color: var(--sp-white);
+    line-height: 2.2;
+}
+
+.post-content span.cat-links {
+    margin-left: 5px;
+}
+
+
+/* 1. SHOP & PRODUCT ARCHIVE GRID */
+.woocommerce ul.products,
+.woocommerce-page ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+    gap: 24px !important;
+    margin: 20px 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.woocommerce ul.products::before,
+.woocommerce ul.products::after,
+.woocommerce-page ul.products::before,
+.woocommerce-page ul.products::after,
+ul.products::before,
+ul.products::after {
+    display: none !important;
+    content: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.product .product-single {
+    background-color: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.product .product-single:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 30px rgba(35, 205, 224, 0.2) !important;
+    border-color: rgba(35, 205, 224, 0.5) !important;
+}
+
+.product .product-single .product-img {
+    background: #ffffff !important;
+    padding: 16px !important;
+    text-align: center !important;
+    position: relative !important;
+    min-height: 200px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product .product-single .product-img a.product-thumb-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.product .product-single .product-img img {
+    max-height: 180px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    transition: transform 0.3s ease !important;
+    border: none !important;
+}
+
+.product .product-single:hover .product-img img {
+    transform: scale(1.05) !important;
+}
+
+.product .product-single .sale-ribbon {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    z-index: 2 !important;
+}
+
+.product .product-single .sale-ribbon .tag-line {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: #ffffff !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    padding: 3px 10px !important;
+    border-radius: 4px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4) !important;
+}
+
+.product .product-single .product-action {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    padding: 10px !important;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.product .product-single:hover .product-action {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+.product .product-single .product-action a.button {
+    background: linear-gradient(135deg, #23cde0, #178393) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    text-transform: none !important;
+    box-shadow: 0 4px 12px rgba(35, 205, 224, 0.4) !important;
+    transition: all 0.2s ease !important;
+}
+
+.product .product-single .product-action a.button:hover {
+    background: linear-gradient(135deg, #178393, #0f545f) !important;
+    color: #ffffff !important;
+}
+
+/* 2. PRODUCT CONTENT (TITLE, CHÚ THÍCH, PRICE) */
+.product .product-single .product-content {
+    background: #161823 !important;
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    flex-grow: 1 !important;
+    gap: 8px !important;
+}
+
+.product .product-single h3.product-title,
+.product .product-single h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1rem !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+
+.product .product-single h3.product-title a,
+.product .product-single h3 a {
+    color: #f8fafc !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 0.98rem !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    transition: color 0.2s ease !important;
+}
+
+.product .product-single h3.product-title a:hover,
+.product .product-single h3 a:hover {
+    color: #23cde0 !important;
+}
+
+/* Chú thích sản phẩm (Short description / excerpt) */
+.product .product-single .product-excerpt {
+    color: #94a3b8 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    margin: 2px 0 6px 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+/* Giá sản phẩm */
+.product .product-single .price,
+.woocommerce div.product .product-single .price {
+    color: #23cde0 !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    margin-top: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+
+.product .product-single .price del,
+.product .product-single .price del .amount {
+    color: #64748b !important;
+    font-size: 0.88rem !important;
+    font-weight: 400 !important;
+    text-decoration: line-through !important;
+}
+
+.product .product-single .price ins,
+.product .product-single .price ins .amount {
+    color: #23cde0 !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+/* 3. HOME PAGE - GUTENBERG WOOCOMMERCE PRODUCT BLOCKS */
+.wc-block-grid__product {
+    background: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.wc-block-grid__product:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 10px 25px rgba(35, 205, 224, 0.2) !important;
+    border-color: rgba(35, 205, 224, 0.4) !important;
+}
+
+.wc-block-grid__product-image {
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    text-align: center !important;
+    margin-bottom: 12px !important;
+}
+
+.wc-block-grid__product-image img {
+    max-height: 180px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+}
+
+.wc-block-grid__product-title,
+.wc-block-grid__product-title a,
+.wc-block-grid__product-link {
+    color: #f8fafc !important;
+    font-weight: 600 !important;
+    font-size: 0.98rem !important;
+    line-height: 1.45 !important;
+    text-decoration: none !important;
+}
+
+.wc-block-grid__product-title a:hover {
+    color: #23cde0 !important;
+}
+
+.wc-block-grid__product-price,
+.wc-block-grid__product-price .amount {
+    color: #23cde0 !important;
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    margin: 6px 0 !important;
+}
+
+.wc-block-grid__product-price del,
+.wc-block-grid__product-price del .amount {
+    color: #64748b !important;
+    font-size: 0.88rem !important;
+    margin-right: 6px !important;
+}
+
+.wc-block-grid__product-add-to-cart a.button {
+    background: linear-gradient(135deg, #23cde0, #178393) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 8px 16px !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+    text-align: center !important;
+    box-shadow: 0 4px 12px rgba(35, 205, 224, 0.3) !important;
+}
+
+/* 4. CART, CHECKOUT, REVIEW ORDER & ORDER NOTES */
+.woocommerce table.shop_table {
+    background: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 8px !important;
+    color: #f8fafc !important;
+    overflow: hidden !important;
+}
+
+.woocommerce table.shop_table th {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #23cde0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+    padding: 12px 16px !important;
+    font-weight: 600 !important;
+}
+
+.woocommerce table.shop_table td {
+    color: #e2e8f0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 12px 16px !important;
+}
+
+.woocommerce table.shop_table td.product-name,
+.woocommerce table.shop_table td.product-name a {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    text-decoration: none !important;
+}
+
+.woocommerce table.shop_table td.product-name a:hover {
+    color: #23cde0 !important;
+}
+
+.woocommerce table.shop_table td.product-total,
+.woocommerce table.shop_table td.product-subtotal,
+.woocommerce table.shop_table .amount {
+    color: #23cde0 !important;
+    font-weight: 700 !important;
+}
+
+/* Form ghi chú đơn hàng & checkout fields */
+.woocommerce-checkout #order_review_heading,
+.woocommerce-checkout h3,
+.woocommerce-billing-fields h3,
+.woocommerce-shipping-fields h3,
+.woocommerce-additional-fields h3 {
+    color: #ffffff !important;
+    margin-top: 20px !important;
+    margin-bottom: 12px !important;
+    font-size: 1.25rem !important;
+}
+
+.woocommerce form .form-row label {
+    color: #cbd5e1 !important;
+    font-weight: 500 !important;
+    margin-bottom: 4px !important;
+}
+
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+textarea#order_comments {
+    background-color: #1e202e !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+    padding: 10px 14px !important;
+}
+
+textarea#order_comments::placeholder,
+.woocommerce form .form-row input.input-text::placeholder {
+    color: #94a3b8 !important;
+}
+
+.woocommerce-checkout #payment {
+    background: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 8px !important;
+}
+
+.woocommerce-checkout #payment ul.payment_methods li label {
+    color: #ffffff !important;
+}
+
+.woocommerce-checkout #payment div.payment_box {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #e2e8f0 !important;
+}
+
+/* Order Details & My Account Orders */
+.woocommerce ul.order_details {
+    background: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+}
+
+.woocommerce ul.order_details li {
+    color: #94a3b8 !important;
+    border-right: 1px dashed rgba(255, 255, 255, 0.15) !important;
+}
+
+.woocommerce ul.order_details li strong {
+    color: #23cde0 !important;
+}
+
+.woocommerce-order-details__title,
+.woocommerce-column__title {
+    color: #ffffff !important;
+}
+
+.woocommerce section.woocommerce-customer-details address {
+    background: #161823 !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+}
+
+/* 5. SINGLE PRODUCT PAGE ENHANCEMENT */
+.single-product .product .product_title.entry-title {
+    color: #ffffff !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin-bottom: 8px !important;
+}
+
+.single-product .product p.price {
+    color: #23cde0 !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+}
+
+.single-product .product .woocommerce-product-details__short-description {
+    color: #cbd5e1 !important;
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    margin: 16px 0 !important;
+}
+
+.single-product .product .single_add_to_cart_button {
+    background: linear-gradient(135deg, #23cde0, #178393) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 10px 24px !important;
+    box-shadow: 0 4px 15px rgba(35, 205, 224, 0.4) !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+    background: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-bottom: none !important;
+    border-radius: 6px 6px 0 0 !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+    color: #94a3b8 !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+    color: #23cde0 !important;
+    font-weight: 600 !important;
+}
+
+.woocommerce div.product .woocommerce-tabs .panel {
+    background: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-top: none !important;
+    border-radius: 0 0 8px 8px !important;
+    padding: 24px !important;
+    color: #cbd5e1 !important;
+}
+
+.woocommerce div.product .woocommerce-tabs .panel h2 {
+    color: #ffffff !important;
+    margin-bottom: 14px !important;
+}
+
+/* ========================================================
+   HEADER MENU 2-ROW CLEAN LAYOUT
+   Row 1: Trang chủ, Cửa hàng, Tin tức, Giới thiệu, Liên hệ, Giỏ hàng
+   Row 2: Laptop & Máy tính, Điện thoại & Tablet, Đồng hồ & Smartwatch, Thiết bị âm thanh, Phụ kiện & Gia dụng
+   ======================================================== */
+.navbar-area .menubar ul.menu-wrap {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    row-gap: 12px !important;
+    padding: 10px 0 !important;
+}
+
+.navbar-area .menubar ul.menu-wrap > li.menu-row-break {
+    display: block !important;
+    width: 100% !important;
+    flex-basis: 100% !important;
+    height: 0 !important;
+    margin: 8px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    clear: both !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    list-style: none !important;
+}
+
+.navbar-area .menubar ul.menu-wrap > li {
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.navbar-area .menubar ul.menu-wrap > li > a {
+    padding: 6px 12px !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 991px) {
+    .menu-row-break,
+    .mean-container .menu-row-break,
+    .mobile-menu .menu-row-break {
+        display: none !important;
+    }
+}
+/* Căn đều các ô danh mục trên trang chủ */
+@media (min-width: 992px) {
+    body.home .woocommerce ul.products:has(li.product-category) {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    body.home .woocommerce ul.products:has(li.product-category)::before,
+    body.home .woocommerce ul.products:has(li.product-category)::after {
+        display: none !important;
+    }
+
+    body.home .woocommerce ul.products:has(li.product-category) li.product-category {
+        float: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        clear: none !important;
+    }
+
+    body.home .woocommerce ul.products:has(li.product-category) li.product-category a img {
+        display: block;
+        width: 100% !important;
+        height: 180px !important;
+        object-fit: contain;
+        background: #fff;
+        margin: 0 0 12px !important;
+    }
+}
+
+/* Máy tính bảng */
+@media (min-width: 600px) and (max-width: 991px) {
+    body.home .woocommerce ul.products:has(li.product-category) {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    body.home .woocommerce ul.products:has(li.product-category) li.product-category {
+        width: 100% !important;
+        margin: 0 !important;
+        float: none !important;
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 599px) {
+    body.home .woocommerce ul.products:has(li.product-category) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    body.home .woocommerce ul.products:has(li.product-category) li.product-category {
+        width: 100% !important;
+        margin: 0 !important;
+        float: none !important;
+    }
+}
+
+/* ----------------------------------------------------
+   SEARCH RESULT & PRODUCT ARCHIVE STYLES
+   Fix blurry / stretched background thumbnails in search
+   ---------------------------------------------------- */
+.search-results .post-items {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 20px !important;
+    gap: 24px !important;
+    background: #161823 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 12px !important;
+}
+
+.search-results .post-items .post-image,
+.search-results .post-items .post-image.post-image-absolute {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 180px !important;
+    min-width: 180px !important;
+    height: 180px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    padding: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.search-results .post-items .post-image:after {
+    display: none !important;
+}
+
+.search-results .post-items .post-image .featured-image,
+.search-results .post-items .post-image .featured-image a {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.search-results .post-items .post-image .featured-image img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    filter: none !important;
+    image-rendering: auto !important;
+}
+
+.search-results .post-items .post-content {
+    flex: 1 !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 767px) {
+    .search-results .post-items {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+    .search-results .post-items .post-image,
+    .search-results .post-items .post-image.post-image-absolute {
+        width: 100% !important;
+        max-width: 220px !important;
+        height: 220px !important;
+        margin: 0 auto 15px !important;
+    }
+}
+
+/* 6. VARIATION DROPDOWN – FIX TEXT COLOR ON DARK THEME */
+.single-product .variations td select,
+.single-product .variations select,
+table.variations td.value select,
+form.variations_form .variations td.value select,
+.woocommerce div.product form.variations_form .variations select {
+    background-color: #1e202e !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+}
+
+.single-product .variations td select option,
+form.variations_form .variations td.value select option,
+.woocommerce div.product form.variations_form .variations select option {
+    background-color: #1e202e !important;
+    color: #ffffff !important;
+}
+
+table.variations td.label label,
+.woocommerce div.product form.cart .variations td.label label {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.woocommerce div.product form.cart .variations .reset_variations,
+a.reset_variations {
+    color: #23cde0 !important;
+}
+
+/* 7. STICKY HEADER & NAVBAR 2-ROW SPACING */
+.navbar-area,
+.navbar-area .navbar-area-inner,
+.nav-area,
+header#header-section .navigator-wrapper,
+header#header-section .navbar-area {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+}
+
+.navbar-area .menubar ul.menu-wrap > li.menu-row-break {
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+}
+
+.navbar-area .menubar ul.menu-wrap > li > a {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+header#header-section {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+    width: 100% !important;
+}
+
+.admin-bar header#header-section {
+    top: 32px !important;
+}
+
+header#header-section + *,
+.navigator-wrapper + *,
+#content.neom-content {
+    padding-top: 0 !important;
+}
+
+body #page.site {
+    padding-top: 140px !important;
+}
+
+.admin-bar #page.site {
+    padding-top: 172px !important;
+}
+
+@media (max-width: 991px) {
+    body #page.site {
+        padding-top: 90px !important;
+    }
+    .admin-bar #page.site {
+        padding-top: 122px !important;
+    }
+}
